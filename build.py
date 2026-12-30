@@ -234,7 +234,8 @@ def load_yaml(name: str):
 def load_research(site: dict) -> dict:
     data = load_yaml("content/research.yml")
     hero_ids = {s.get("youtube") for s in site["home"].get("slides", [])}
-    highlights, seen = [], set()
+    chosen = site["home"].get("highlights")          # 직접 고른 목록이 있으면 그 순서대로
+    highlights, seen, by_key = [], set(), {}
     for area in data["areas"]:
         area["text_en"] = [inline(t) for t in area.get("text_en") or []]
         area["text_ko"] = [inline(t) for t in area.get("text_ko") or []]
@@ -248,16 +249,25 @@ def load_research(site: dict) -> dict:
                 thumb = "assets/img/videos/" + m["thumb"]
             elif m["type"] == "image":
                 thumb = "assets/img/research/" + m["src"]
-            if not thumb or m.get("id") in hero_ids or (area["id"], title) in seen:
+            if not thumb:
                 continue
-            seen.add((area["id"], title))
-            highlights.append({
+            card = {
                 "title": title,
                 "area": area["title"] if title != area["title"] else "",
                 "thumb": thumb,
                 "video": m["type"] == "youtube",
                 "link": f"research.html#{area['id']}",
-            })
+            }
+            by_key[m.get("id") or m.get("src")] = card
+            if m.get("id") in hero_ids or (area["id"], title) in seen:
+                continue
+            seen.add((area["id"], title))
+            highlights.append(card)
+    if chosen:
+        missing = [k for k in chosen if k not in by_key]
+        if missing:
+            fail(ROOT / "site.yml", None, "home.highlights 의 다음 항목을 content/research.yml 에서 찾을 수 없습니다: " + ", ".join(missing))
+        highlights = [by_key[k] for k in chosen]
     data["highlights"] = highlights
     return data
 

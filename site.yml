@@ -40,8 +40,17 @@ home:
       area: "Gaussian Splatting"
       title: "SOAR-GS"
       link: "research.html#gaussian-splatting"
+  # Research Highlights 에 보여 줄 항목과 순서. content/research.yml 의 유튜브 영상 ID 또는 그림 파일 이름을 적습니다.
+  # (이 목록을 지우면 research.yml 의 모든 영상·그림이 순서대로 나옵니다.)
+  highlights:
+    - "fvAhABALf1E"        # Multi-robot Traffic Control
+    - "d_frt89Rr0g"        # Target Tracking and Following
+    - "XGBOInk0b_I"        # Gaussian Splatting
+    - "Jl6xCeK3wLM"        # LiDAR SLAM
+    - "fusion-slam-1.jpg"  # Fusion SLAM
+    - "ROextpoYzS4"        # Airport Guide Robot
+    - "kAe-r_V2Ujk"        # Robotic Vacuum Cleaner
   news_count: 8          # 첫 화면에 보여 줄 최근 소식 수
-  publications_count: 4  # 첫 화면에 보여 줄 최근 국제 학술지 논문 수
 
 # 연락처 (Contact 페이지와 하단에 표시)
 contact:

@@ -30,7 +30,7 @@ GitHub 웹 화면에서 파일을 열고 연필 아이콘으로 수정한 뒤 "C
 | 강의 | `content/courses.md` | `### 학기` 아래에 `- 과목 / 시간 / 강의실` |
 | 갤러리 | `content/gallery.yml` | 사진을 `assets/img/gallery/` 에 넣고 파일명·설명 입력 |
 | 모집 안내 | `content/recruit.md` | 한국어·영어 구역을 각각 수정 |
-| 연락처, 메뉴, 첫 화면 슬라이드·공지 | `site.yml` | |
+| 연락처, 메뉴, 첫 화면 슬라이드·하이라이트·공지 | `site.yml` | |
 | 색, 글꼴 | `assets/css/style.css` 맨 위 `:root` | |
 
 각 파일 맨 위에 작성법이 적혀 있습니다.
