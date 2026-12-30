@@ -17,11 +17,12 @@
   }
 
   /* ----- 맨 위로 -----
-     부드럽게 올라갑니다. 브라우저의 자체 부드러운 스크롤은 환경에 따라 시작되지 않는 경우가 있어서,
+     부드럽게 올라갑니다. 브라우저의 자체 부드러운 스크롤은 환경에 따라 늦게 시작되거나 멈추는 경우가 있어서,
      위치를 직접 조금씩 옮기고, 정해진 시간이 지나면 반드시 맨 위에 있도록 마무리합니다. */
+  var instantOk = true;                       // behavior: 'instant' 를 모르는 옛 브라우저 구분
+  try { window.scrollTo({ top: window.scrollY, left: window.scrollX, behavior: 'instant' }); } catch (err) { instantOk = false; }
   var setScroll = function (y) {
-    try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
-    catch (err) { window.scrollTo(0, y); }
+    if (instantOk) { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); } else { window.scrollTo(0, y); }
   };
   var scrollToTop = function () {
     var root = doc.documentElement;
@@ -37,7 +38,7 @@
       if (finished) { return; }
       finished = true;
       if (toTop) { setScroll(0); }
-      root.style.scrollBehavior = '';
+      if (!instantOk) { root.style.scrollBehavior = ''; }
       window.removeEventListener('wheel', stop);
       window.removeEventListener('touchstart', stop);
       window.removeEventListener('keydown', stop);
@@ -51,12 +52,12 @@
       setScroll(Math.round(from * (1 - eased)));
       if (t < 1) { window.requestAnimationFrame(step); } else { finish(true); }
     };
-    root.style.scrollBehavior = 'auto';                          // 한 걸음씩 옮기는 동안 브라우저 효과가 겹치지 않게
+    if (!instantOk) { root.style.scrollBehavior = 'auto'; }      // 옛 브라우저에서만: 브라우저 효과가 겹치지 않게
     window.addEventListener('wheel', stop, { passive: true });
     window.addEventListener('touchstart', stop, { passive: true });
     window.addEventListener('keydown', stop);
     window.requestAnimationFrame(step);
-    window.setTimeout(function () { finish(!stopped); }, duration + 250);   // 화면 갱신이 느려도 반드시 마무리
+    window.setTimeout(function () { finish(!stopped); }, duration + 400);   // 화면 갱신이 느려도 반드시 마무리
   };
   $$('[data-to-top]').forEach(function (link) {
     link.addEventListener('click', function (e) {
