@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import hashlib
+import os
 import html
 import re
 import shutil
@@ -392,9 +393,12 @@ def build(preview: bool = False) -> Path:
     digest = hashlib.sha1()
     for part in ("assets/css/style.css", "assets/js/site.js"):
         digest.update((ROOT / part).read_bytes())
+    # 이번 빌드의 이름표. 방문자 브라우저에 남아 있는 옛 페이지가 스스로 새 페이지로 바꿔 읽는 데 씁니다.
+    build_id = (os.environ.get("GITHUB_SHA") or "")[:12] or datetime.datetime.now().strftime("%Y%m%d%H%M%S")
     ctx = {
         "site": site,
         "preview": preview,
+        "build_id": build_id,
         "asset_version": digest.hexdigest()[:10],
         "year": max(datetime.date.today().year, int(site.get("copyright_year") or 0)),
         "news": load_news(),
@@ -433,6 +437,7 @@ def build(preview: bool = False) -> Path:
     OUT.mkdir()
     shutil.copytree(ROOT / "assets", OUT / "assets")
     (OUT / ".nojekyll").write_text("")
+    (OUT / "version.txt").write_text(build_id + "\n")
     thumbs = OUT / "assets" / "img" / "gallery" / "thumb"
     thumbs.mkdir()
     for year in ctx["gallery"]:

@@ -19,6 +19,29 @@
 <link rel="icon" type="image/svg+xml" href="assets/img/logo/icon.svg">
 <link rel="alternate icon" type="image/png" href="assets/img/logo/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/logo/favicon.png">
+{% if not preview %}
+<script>
+/* 브라우저에 저장된 옛 페이지가 보이고 있으면 새 페이지로 한 번 다시 읽습니다.
+   (GitHub Pages 는 페이지를 최대 10분 동안 브라우저에 저장해 두기 때문에, 수정 직후에는 페이지마다 옛것과 새것이 섞여 보일 수 있습니다.) */
+(function () {
+  var built = "{{ build_id }}";
+  if (!window.fetch || location.protocol.indexOf("http") !== 0) { return; }
+  fetch("version.txt?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.text() : ""; })
+    .then(function (latest) {
+      latest = latest.replace(/\s+/g, "");
+      if (!latest || latest === built) { return; }
+      var key = "muros-reloaded:" + location.pathname;
+      try {
+        if (sessionStorage.getItem(key) === latest) { return; }   /* 같은 판으로는 한 번만 */
+        sessionStorage.setItem(key, latest);
+      } catch (e) { return; }
+      location.reload();
+    })
+    .catch(function () {});
+})();
+</script>
+{% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Sora:wght@700&display=swap">
