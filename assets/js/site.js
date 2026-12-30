@@ -16,11 +16,24 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  /* ----- 맨 위로 ----- */
+  /* ----- 맨 위로 -----
+     가까우면 부드럽게, 멀면(긴 페이지) 바로 올라갑니다. 부드러운 이동이 중간에 멈추면 바로 올려 줍니다. */
+  var jumpToTop = function () {
+    var root = doc.documentElement;
+    var before = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = before;
+  };
   $$('[data-to-top]').forEach(function (link) {
     link.addEventListener('click', function (e) {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      if (reduceMotion || window.scrollY > 2400) { jumpToTop(); return; }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      var timer = setTimeout(function () { if (window.scrollY > 2) { jumpToTop(); } }, 900);
+      var cancel = function () { clearTimeout(timer); };          // 그 사이 직접 스크롤하면 건드리지 않습니다.
+      window.addEventListener('wheel', cancel, { once: true, passive: true });
+      window.addEventListener('touchstart', cancel, { once: true, passive: true });
     });
   });
 
