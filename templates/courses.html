@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block main %}
+{{ ui.page_head('Courses') }}
+
+<div class="wrap page-body">
+  {% for s in courses %}
+  <section class="course-section">
+    {% if s.title %}<h2>{{ s.title }}</h2>{% endif %}
+    <div class="term-grid">
+      {% for t in s.terms %}
+      <div class="term">
+        <h3>{{ t.title }}</h3>
+        <table class="data-table data-table--compact">
+          <thead>
+            <tr><th scope="col">Course</th><th scope="col">Time</th><th scope="col">Room</th></tr>
+          </thead>
+          <tbody>
+            {% for r in t.rows %}
+            <tr>
+              <td>{{ r.name }}</td>
+              <td class="nowrap">{{ r.time }}</td>
+              <td class="nowrap">{{ r.room }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

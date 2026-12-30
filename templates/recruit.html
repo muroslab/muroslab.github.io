@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block main %}
+{{ ui.page_head('Recruit') }}
+
+<div class="wrap page-body">
+  {% if recruit|length > 1 %}
+  <div class="lang-tabs" role="tablist" aria-label="Language" data-tabs>
+    <button type="button" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true">한국어</button>
+    <button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1">English</button>
+  </div>
+  {% endif %}
+
+  {% for lang in recruit %}
+  <section class="recruit-panel" id="panel-{{ loop.index0 }}" role="tabpanel" aria-labelledby="tab-{{ loop.index0 }}" {% if loop.first %}lang="ko"{% endif %}>
+    <h2>{{ lang.title }}</h2>
+    <div class="recruit-blocks">
+      {% for b in lang.blocks %}
+      <div class="recruit-block">
+        <h3>{{ b.title }}</h3>
+        {% if b.points %}
+        <ul class="bullet-ul">
+          {% for i in b.points %}
+          <li>{{ i }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% for n in b.notes %}
+        <p class="note">{{ n }}</p>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

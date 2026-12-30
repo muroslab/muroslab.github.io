@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"{% if preview %} data-preview="1"{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page == 'index' %}{{ site.name }} | {{ site.full_name }}{% else %}{{ page_title }} | {{ site.name }}{% endif %}</title>
+{% if preview %}
+<meta name="claude:search" content="Preview of the Muros Lab. (Multi-robot System Lab, Tech University of Korea) research group website. Browse the lab's news, people, research areas, projects, publications, courses, gallery, recruiting information and contact details. A clean academic lab homepage with a video carousel, research highlights and a filterable news timeline.">
+{% endif %}
+<meta name="description" content="{{ site.description }}">
+<meta property="og:title" content="{{ site.name }} | {{ site.full_name }}">
+<meta property="og:description" content="{{ site.description }}">
+<meta property="og:type" content="website">
+{% if site.url %}
+<meta property="og:url" content="{{ site.url.rstrip('/') }}/{{ '' if page == 'index' else page ~ '.html' }}">
+<meta property="og:image" content="{{ site.url.rstrip('/') }}/assets/img/logo/muros-lab-logo.png">
+<link rel="canonical" href="{{ site.url.rstrip('/') }}/{{ '' if page == 'index' else page ~ '.html' }}">
+{% endif %}
+<link rel="icon" type="image/svg+xml" href="assets/img/logo/icon.svg">
+<link rel="alternate icon" type="image/png" href="assets/img/logo/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/logo/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-{{ page }}">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="{{ site.name }} home">
+      <img class="brand-icon brand-icon--color" src="assets/img/logo/icon.svg" alt="" width="40" height="40">
+      <img class="brand-icon brand-icon--white" src="assets/img/logo/icon-white.svg" alt="" width="40" height="40">
+      <span class="brand-text">
+        <span class="brand-name">{{ site.name }}</span>
+        <span class="brand-sub">{{ site.full_name }}</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        {% for item in site.nav %}
+        <li><a href="{{ item.page }}.html"{% if item.page == page %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="index.html">
+        <img class="brand-icon" src="assets/img/logo/icon-white.svg" alt="" width="44" height="44">
+        <span class="brand-text">
+          <span class="brand-name">{{ site.name }}</span>
+          <span class="brand-sub">{{ site.full_name }}</span>
+        </span>
+      </a>
+      <p lang="ko">{{ site.name_ko }}</p>
+      <p>{{ site.university }}<br>{{ site.department }}</p>
+    </div>
+    <div>
+      <h2>Laboratory</h2>
+      <p>{{ site.contact.laboratory.en }}</p>
+      <p lang="ko">{{ site.contact.laboratory.ko }}</p>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <dl class="footer-dl">
+        <dt>Tel</dt><dd>{{ site.contact.tel }}</dd>
+        <dt>E-mail</dt><dd>{{ site.contact.email }}</dd>
+      </dl>
+      <ul class="footer-links">
+        <li><a href="recruit.html">Recruit</a></li>
+        <li><a href="contact.html">Directions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© {{ year }} {{ site.name }} {{ site.university }}.</p>
+    <a href="#site-header" class="to-top">Back to top</a>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

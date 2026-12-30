@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+
+{% macro initials(name) %}{% for w in name.split()[:2] %}{{ w[0] }}{% endfor %}{% endmacro %}
+
+{% block main %}
+{{ ui.page_head('People') }}
+
+{% set prof = people.professor %}
+<div class="wrap page-body">
+  <section class="professor" id="professor" aria-labelledby="professor-title">
+    <h2 class="group-title" id="professor-title">Professor</h2>
+    <div class="professor-grid">
+      <div class="professor-photo">
+        {% if prof.photo %}<img src="assets/img/people/{{ prof.photo }}" alt="Portrait of {{ prof.name }}">{% endif %}
+      </div>
+      <div class="professor-info">
+        <h3>{{ prof.name }} <span lang="ko">{{ prof.name_ko }}</span></h3>
+        <p class="professor-title">{{ prof.title }}</p>
+        <dl class="info-dl">
+          <dt>Affiliation</dt><dd>{{ prof.affiliation }}</dd>
+          <dt>Office</dt><dd>{{ prof.address }}</dd>
+          <dt>E-mail</dt><dd>{{ prof.email }}</dd>
+        </dl>
+
+        <h4>About Me</h4>
+        {% for p in prof.about %}
+        <p class="prose">{{ p }}</p>
+        {% endfor %}
+
+        <div class="professor-cols">
+          <div>
+            <h4>Research Topics</h4>
+            <ol class="plain-ol">
+              {% for t in prof.research_topics %}
+              <li>{{ t }}</li>
+              {% endfor %}
+            </ol>
+          </div>
+          <div>
+            <h4>Reviewer Activity</h4>
+            <ul class="plain-ul">
+              {% for r in prof.reviewer_activity %}
+              <li>{{ r }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="members" aria-label="Members">
+    {% for g in people.groups %}
+    <div class="member-group">
+      <h2 class="group-title">{{ g.title }}</h2>
+      <ul class="member-grid">
+        {% for m in g.members %}
+        <li class="member">
+          <div class="member-photo">
+            {% if m.photo %}
+            <img src="assets/img/people/{{ m.photo }}" alt="Portrait of {{ m.name }}" loading="lazy">
+            {% else %}
+            <span class="member-initials" aria-hidden="true">{{ initials(m.name) }}</span>
+            {% endif %}
+          </div>
+          <h3>{{ m.name }}</h3>
+          <p class="member-ko" lang="ko">{{ m.name_ko }}</p>
+          {% if m.interests %}
+          <p class="member-label">Research Interest</p>
+          <ul class="member-interests">
+            {% for i in m.interests %}
+            <li>{{ i }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+
+  {% if people.alumni %}
+  <section class="member-group" id="alumni">
+    <h2 class="group-title">Alumni</h2>
+    <ul class="plain-ul alumni">
+      {% for a in people.alumni %}
+      <li>{{ a }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

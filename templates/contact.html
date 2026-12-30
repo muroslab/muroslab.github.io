@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block main %}
+{{ ui.page_head('Contact') }}
+
+{% set c = site.contact %}
+{% set map_link = 'https://www.google.com/maps/search/?api=1&query=' ~ (c.map_query|urlencode) %}
+<div class="wrap page-body contact-layout">
+  <div class="contact-info">
+    <section>
+      <h2>Laboratory</h2>
+      <p>{{ c.laboratory.en }}</p>
+      <p lang="ko">{{ c.laboratory.ko }}</p>
+    </section>
+    <section>
+      <h2>Professor's Office</h2>
+      <p>{{ c.office.en }}</p>
+      <p lang="ko">{{ c.office.ko }}</p>
+    </section>
+    <section>
+      <h2>Tel</h2>
+      <p>{{ c.tel }}</p>
+    </section>
+    <section>
+      <h2>E-mail</h2>
+      <p>{{ c.email }}</p>
+    </section>
+  </div>
+
+  <div class="contact-map">
+    <div class="map-frame" data-map="https://www.google.com/maps?q={{ c.map_query|urlencode }}&output=embed">
+      <p class="map-fallback">
+        <span lang="ko">{{ c.laboratory.ko }}</span>
+        <a class="btn btn--solid" href="{{ map_link }}" target="_blank" rel="noopener">Open in Google Maps</a>
+      </p>
+    </div>
+    <p class="map-link"><a class="text-link" href="{{ map_link }}" target="_blank" rel="noopener">Open in Google Maps</a></p>
+  </div>
+</div>
+{% endblock %}

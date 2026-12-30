@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block main %}
+{{ ui.page_head('Projects') }}
+
+<div class="wrap page-body">
+  {% for s in projects.sections %}
+  <section class="project-section">
+    <h2>{{ s.title }}</h2>
+
+    {% if s.cards %}
+    <ul class="project-cards">
+      {% for c in s.cards %}
+      <li class="project-card">
+        <div class="project-main">
+          <h3 lang="ko">{{ c.title }}</h3>
+          <dl class="info-dl">
+            {% for f in c.fields %}
+            <dt>{{ f.key }}</dt><dd>{{ f.value }}</dd>
+            {% endfor %}
+          </dl>
+        </div>
+        {% if c.logo %}
+        <div class="project-logo"><img src="assets/img/funding/{{ c.logo }}" alt="" loading="lazy"></div>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if s.rows %}
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr><th scope="col">Title</th><th scope="col">Duration</th><th scope="col">Funding</th></tr>
+        </thead>
+        <tbody>
+          {% for r in s.rows %}
+          <tr>
+            <td lang="ko">{{ r.title }}</td>
+            <td class="nowrap">{{ r.period }}</td>
+            <td>{{ r.sponsor }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

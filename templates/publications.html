@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block main %}
+{{ ui.page_head('Publications') }}
+
+<div class="wrap page-body pubs-layout">
+  <aside class="pubs-side">
+    <nav aria-label="Publication sections">
+      <ul>
+        {% for s in pubs.sections %}
+        <li><a href="#{{ s.id }}">{{ s.title }} <span class="count" data-count-for="{{ s.id }}">{{ s.count }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="pubs-main">
+    <div class="search">
+      <label for="pub-search">Search publications</label>
+      <input type="search" id="pub-search" placeholder="Title, author, venue or year" autocomplete="off" data-pub-search>
+      <p class="search-status" data-pub-status aria-live="polite"></p>
+    </div>
+
+    {% for s in pubs.sections %}
+    <section class="pub-section" id="{{ s.id }}" data-pub-section>
+      <h2>{{ s.title }}</h2>
+      {% for g in s.groups %}
+      <div class="pub-group" data-pub-group>
+        {% if g.title %}<h3>{{ g.title }}</h3>{% endif %}
+        <ol class="pub-list">
+          {% for p in g.entries %}
+          <li class="pub" data-pub><span class="pub-num">{{ p.num }}</span><p>{{ p.html }}</p></li>
+          {% endfor %}
+        </ol>
+      </div>
+      {% endfor %}
+    </section>
+    {% endfor %}
+    <p class="empty" data-pub-empty hidden>No publications match your search. Try a shorter word or clear the search box.</p>
+  </div>
+</div>
+{% endblock %}

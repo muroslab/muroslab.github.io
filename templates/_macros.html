@@ -1,0 +1,82 @@
+{# 여러 페이지에서 함께 쓰는 조각들 #}
+
+{% macro page_head(title, sub='') %}
+<header class="page-head">
+  <div class="wrap">
+    <h1>{{ title }}</h1>
+    {% if sub %}<p>{{ sub }}</p>{% endif %}
+  </div>
+</header>
+{% endmacro %}
+
+{% macro play_icon() %}
+<svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+{% endmacro %}
+
+{% macro arrow(dir='right') %}
+<svg viewBox="0 0 24 24" aria-hidden="true" class="arrow-icon"><path d="{{ 'M9 5l7 7-7 7' if dir == 'right' else 'M15 5l-7 7 7 7' }}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{% endmacro %}
+
+{% macro news_item(i, hide=False) %}
+<li class="news-item" data-cat="{{ i.category }}"{% if hide %} hidden{% endif %}>
+  <div class="news-meta">
+    <time>{{ i.date }}</time>
+    <span class="chip chip--{{ i.category|lower }}">{{ i.category }}</span>
+  </div>
+  <div class="news-body">
+    <p class="news-text">{{ i.html }}</p>
+    {% for d in i.details %}
+    <p class="news-detail">{{ d }}</p>
+    {% endfor %}
+  </div>
+</li>
+{% endmacro %}
+
+{% macro news_filter(categories, group) %}
+<div class="filter" role="group" aria-label="Filter news by category" data-filter="{{ group }}">
+  <button type="button" class="filter-btn" aria-pressed="true" data-value="">All</button>
+  {% for c in categories %}
+  <button type="button" class="filter-btn" aria-pressed="false" data-value="{{ c }}">{{ c }}</button>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro media(m, area_title) %}
+{% set label = m.caption or area_title %}
+<figure class="media media--{{ m.type }}">
+  {% if m.type == 'youtube' %}
+  <div class="video-frame" data-video-frame>
+    <a href="https://www.youtube.com/watch?v={{ m.id }}" data-embed="https://www.youtube-nocookie.com/embed/{{ m.id }}?autoplay=1&rel=0" target="_blank" rel="noopener" aria-label="Play video: {{ label }}">
+      {% if m.thumb %}<img src="assets/img/videos/{{ m.thumb }}" alt="" loading="lazy">{% endif %}
+      <span class="play">{{ play_icon() }}</span>
+    </a>
+  </div>
+  {% elif m.type == 'drive' %}
+  <div class="video-frame video-frame--plain" data-video-frame>
+    <a href="https://drive.google.com/file/d/{{ m.id }}/view" data-embed="https://drive.google.com/file/d/{{ m.id }}/preview" target="_blank" rel="noopener" aria-label="Play video: {{ label }}">
+      <span class="play">{{ play_icon() }}</span>
+      <span class="video-note">Video on Google Drive</span>
+    </a>
+  </div>
+  {% elif m.type == 'image' %}
+  <a class="figure-img" href="assets/img/research/{{ m.src }}" data-lightbox data-caption="{{ label }}">
+    <img src="assets/img/research/{{ m.src }}" alt="{{ label }}" loading="lazy">
+  </a>
+  {% endif %}
+  {% if m.caption %}<figcaption>{{ m.caption }}</figcaption>{% endif %}
+</figure>
+{% endmacro %}
+
+{% macro lightbox() %}
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <button type="button" class="lightbox-close" data-close aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+  <button type="button" class="lightbox-nav lightbox-prev" data-prev aria-label="Previous photo">{{ arrow('left') }}</button>
+  <figure>
+    <img src="" alt="">
+    <figcaption></figcaption>
+  </figure>
+  <button type="button" class="lightbox-nav lightbox-next" data-next aria-label="Next photo">{{ arrow('right') }}</button>
+</dialog>
+{% endmacro %}

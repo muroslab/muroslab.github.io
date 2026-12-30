@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block main %}
+{{ ui.page_head('Gallery') }}
+
+<nav class="subnav" aria-label="Years">
+  <div class="wrap">
+    <ul>
+      {% for y in gallery %}
+      <li><a href="#y{{ y.year }}">{{ y.year }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap page-body">
+  {% for y in gallery %}
+  <section class="gallery-year" id="y{{ y.year }}" aria-labelledby="y{{ y.year }}-title">
+    <h2 id="y{{ y.year }}-title">{{ y.year }}</h2>
+    <div class="gallery-grid">
+      {% for p in y.photos %}
+      <figure class="photo" style="--ar: {{ p.ar }}">
+        <a href="assets/img/gallery/{{ p.image }}" data-lightbox data-caption="{{ p.caption }}">
+          <img src="assets/img/gallery/{{ p.image }}" alt="{{ p.caption }}" width="{{ p.w }}" height="{{ p.h }}" loading="lazy">
+        </a>
+        <figcaption>{{ p.caption }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+{{ ui.lightbox() }}
+{% endblock %}

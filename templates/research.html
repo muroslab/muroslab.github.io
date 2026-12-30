@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block main %}
+{{ ui.page_head('Research') }}
+
+<nav class="subnav" aria-label="Research areas">
+  <div class="wrap">
+    <ul>
+      {% for a in research.areas %}
+      <li><a href="#{{ a.id }}">{{ a.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap page-body">
+  {% for a in research.areas %}
+  <section class="area" id="{{ a.id }}" aria-labelledby="{{ a.id }}-title">
+    <h2 id="{{ a.id }}-title">{{ a.title }}</h2>
+
+    {% if a.text_en or a.text_ko %}
+    <div class="bilingual">
+      {% if a.text_en %}
+      <div class="prose">
+        {% for p in a.text_en %}<p>{{ p }}</p>{% endfor %}
+      </div>
+      {% endif %}
+      {% if a.text_ko %}
+      <div class="prose prose--ko" lang="ko">
+        {% for p in a.text_ko %}<p>{{ p }}</p>{% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if a.media %}
+    <div class="media-grid">
+      {% for m in a.media %}
+      {{ ui.media(m, a.title) }}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+
+{{ ui.lightbox() }}
+{% endblock %}

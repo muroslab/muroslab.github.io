@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block main %}
+{{ ui.page_head('News') }}
+
+<div class="wrap page-body">
+  <div class="toolbar">
+    {{ ui.news_filter(news.categories, 'news') }}
+  </div>
+
+  {% for s in news.sections %}
+  <section class="news-section" data-filter-section="news">
+    <h2>{{ s.title }}</h2>
+    <ul class="news-list" data-filter-list="news">
+      {% for i in s.entries %}
+      {{ ui.news_item(i) }}
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+  <p class="empty" data-filter-empty="news" hidden>No news in this category yet.</p>
+</div>
+{% endblock %}

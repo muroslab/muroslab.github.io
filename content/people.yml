@@ -1,0 +1,98 @@
+# 구성원 정보
+# - 사진은 assets/img/people/ 폴더에 넣고 파일 이름만 적습니다. (세로 사진 권장, 사진이 없으면 photo 줄을 지우면 이름 머리글자가 표시됩니다.)
+# - 글자에 콜론(:)이나 따옴표가 들어가면 전체를 "큰따옴표"로 감싸 주세요.
+
+professor:
+  name: "Gyuho Eoh"
+  name_ko: "어규호"
+  photo: "gyuho-eoh.jpg"
+  title: "Assistant Professor / Ph.D."
+  affiliation: "Tech University of Korea / Department of Mechatronics Engineering"
+  address: "B-403, 237 Sangidaehak-ro, Siheung-si, Gyeonggi-do, Korea"
+  email: "gyuho.eoh (at) tukorea.ac.kr"
+  about:
+    - >-
+      Gyuho Eoh received B.S., M.S., and Ph.D. degrees in electrical engineering and computer science
+      from Seoul National University, Korea, in 2009, 2011, and 2016, respectively. From March 2016 to
+      December 2020, he was a senior engineer in LG Electronics CTO division (advanced robotics lab.),
+      where his research focused on fusion SLAM. From January 2021 to January 2022, he was a research
+      professor at Chungbuk National University.
+    - >-
+      He is now an assistant professor at Tech University of Korea, and his current research interests
+      are multi-robot system and SLAM.
+  research_topics:
+    - "Multi-robot System"
+    - "Spatial AI (SLAM, Scene Graph, Gaussian Splatting, etc.)"
+    - "Vision Language Action (VLA)"
+    - "Deep Reinforcement Learning-based Navigation"
+  reviewer_activity:
+    - "IEEE Transactions on Robotics (TRO)"
+    - "IEEE Transactions on Intelligent Transportation Systems (T-ITS)"
+    - "IEEE Robotics and Automation Letters (RA-L)"
+    - "IEEE International Conference on Robotics and Automation (ICRA)"
+    - "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+    - "The Journal of Supercomputing"
+    - "Sensors"
+    - "International Conference on Ubiquitous Robotics (UR)"
+    - "Journal of Institute of Control, Robotics and Systems (제어로봇시스템학회 논문지)"
+    - "The Journal of Korea Robotics Society (로봇학회논문지)"
+
+groups:
+  - title: "Ph.D. Candidate"
+    members:
+      - name: "Seunghyun Park"
+        name_ko: "박승현"
+        photo: "seunghyun-park.jpg"
+        interests: ["Multi-agent Path Finding", "Target Tracking"]
+      - name: "Donghoon Lee"
+        name_ko: "이동훈"
+        photo: "donghoon-lee.jpg"
+        interests: ["Scene Graph"]
+
+  - title: "M.S. Candidate"
+    members:
+      - name: "Donggyun Kim"
+        name_ko: "김동균"
+        photo: "donggyun-kim.jpg"
+        interests: ["Scene Graph"]
+      - name: "Soomin Lee"
+        name_ko: "이수민"
+        photo: "soomin-lee.jpg"
+        interests: ["VLA (Navigation)"]
+      - name: "Jinsol Choi"
+        name_ko: "최진솔"
+        photo: "jinsol-choi.jpg"
+        interests: ["3D-LiDAR SLAM"]
+      - name: "Changjo Choi"
+        name_ko: "최창조"
+        photo: "changjo-choi.jpg"
+        interests: ["3D Gaussian Splatting"]
+
+  - title: "Integrated BS-MS"
+    members:
+      - name: "Taewoo Park"
+        name_ko: "박태우"
+        photo: "taewoo-park.jpg"
+        interests: ["VLA (Manipulator)"]
+
+  - title: "Undergraduate"
+    members:
+      - name: "SeongHan Ryu"
+        name_ko: "류성한"
+        photo: "seonghan-ryu.jpg"
+        interests: ["Robotics"]
+      - name: "Chanheum Yeon"
+        name_ko: "연찬흠"
+        photo: "chanheum-yeon.jpg"
+        interests: ["Gaussian Splatting"]
+      - name: "Muhammad Sami"
+        name_ko: "사미 무함마드"
+        photo: "muhammad-sami.jpg"
+        interests: ["Multi-agent Path Finding"]
+      - name: "Jiwon Han"
+        name_ko: "한지원"
+        photo: "jiwon-han.jpg"
+        interests: ["Robotics"]
+
+alumni:
+  - "Seongwoo Heo (M.S., 2024.03~2026.02)"
