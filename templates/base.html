@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css?v={{ asset_version }}">
 </head>
-<body class="page-{{ page }}">
+<body class="page-{{ page }}" id="top">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header" id="site-header">
@@ -76,7 +76,7 @@
   </div>
   <div class="wrap footer-bottom">
     <p>© {{ year }} {{ site.name }} {{ site.university }}.</p>
-    <a href="#site-header" class="to-top">Back to top</a>
+    <a href="#top" class="to-top" data-to-top>Back to top</a>
   </div>
 </footer>
 

@@ -6,6 +6,8 @@
 # 목록에는 모든 사진이 같은 높이로 나옵니다. 사진을 누르면 원본 전체가 보입니다.
 # - shape (선택): "tall" 은 세로형(한 칸), "wide" 는 가로형(두 칸). 한 줄은 네 칸입니다.
 #   적지 않으면 사진 모양에 따라 자동으로 정해집니다.
+#   "big" 은 가로 두 칸 × 세로 두 줄을 차지하는 큰 세로 사진입니다. 배경(건물·풍경)까지 보여 주고 싶은
+#   세로 사진에 쓰면, 배경을 살리면서도 인물이 다른 사진과 비슷한 크기로 보입니다.
 # - crop (선택): 목록에 보여 줄 부분을 [왼쪽, 위, 오른쪽, 아래] 순서로, 원본 크기에 대한 % 로 적습니다.
 #   예) [10, 20, 90, 100] → 왼쪽 10%, 위 20%, 오른쪽 10% 를 잘라 냅니다.
 #   인물이 작게 찍힌 사진은 인물 주변만 남기면 다른 사진과 인물 크기가 비슷해집니다.
@@ -22,6 +24,10 @@
       caption: "2026 한국생산제조학회"
       shape: "tall"
       crop: [0, 15, 96, 100]
+    - image: "2026-iccas-2.jpg"
+      caption: "ICCAS 2026"
+      shape: "big"
+      crop: [8, 6, 96, 100]
     - image: "2026-iccas-sapporo.jpg"
       caption: "ICCAS 2026 (Sapporo, Japan)"
       shape: "wide"
@@ -30,26 +36,22 @@
       caption: "ICCAS 2026"
       shape: "tall"
       crop: [20, 20, 100, 100]
-    - image: "2026-iccas-2.jpg"
-      caption: "ICCAS 2026"
-      shape: "wide"
-      crop: [8, 56, 97, 98]
-    - image: "2026-icra-vienna-1.jpg"
-      caption: "ICRA 2026 (Vienna, Austria)"
-      shape: "tall"
-      crop: [0, 3, 100, 91]
     - image: "2026-cvpr-denver.jpg"
       caption: "CVPR 2026 (Denver, USA)"
       shape: "wide"
       crop: [0, 8, 100, 98]
-    - image: "2026-kroc.jpg"
-      caption: "한국로봇종합학술대회 2026"
-      shape: "wide"
-      crop: [8, 28, 88, 100]
+    - image: "2026-icra-vienna-1.jpg"
+      caption: "ICRA 2026 (Vienna, Austria)"
+      shape: "tall"
+      crop: [0, 3, 100, 91]
     - image: "2026-icra-vienna-2.jpg"
       caption: "ICRA 2026 (Vienna, Austria)"
       shape: "tall"
       crop: [0, 7, 100, 96]
+    - image: "2026-kroc.jpg"
+      caption: "한국로봇종합학술대회 2026"
+      shape: "wide"
+      crop: [8, 28, 88, 100]
 
 - year: 2025
   photos:
@@ -129,7 +131,7 @@
     - image: "2023-rss.jpg"
       caption: "RSS (Robotics: Science and Systems) 2023"
       shape: "wide"
-      crop: [16, 42, 74, 92]
+      crop: [5, 13, 93, 88]
     - image: "2023-icros-1.jpg"
       caption: "제어로봇시스템학회 2023"
       shape: "tall"

@@ -16,6 +16,14 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  /* ----- 맨 위로 ----- */
+  $$('[data-to-top]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  });
+
   /* ----- 모바일 메뉴 ----- */
   var toggle = $('.nav-toggle');
   var nav = $('#site-nav');

@@ -299,8 +299,9 @@ def photo_size(path: Path) -> tuple[int, int]:
     return w, h
 
 
-# 갤러리 목록용 사진 크기(가로, 세로). 세로형은 3:4, 가로형은 두 칸을 차지하므로 약 3:2 입니다.
-THUMB_SIZE = {"tall": (540, 720), "wide": (1123, 720)}
+# 갤러리 목록용 사진 크기(가로, 세로). 세로형은 3:4, 가로형은 두 칸을 차지하므로 약 3:2,
+# 큰 사진은 가로 두 칸 × 세로 두 줄을 차지하므로 약 7:10 입니다.
+THUMB_SIZE = {"tall": (540, 720), "wide": (1123, 720), "big": (812, 1160)}
 LOGO_AREA = 11000   # 지원 기관 로고가 화면에서 차지하는 넓이(px²). 로고 모양이 달라도 비슷한 크기로 보입니다.
 LOGO_MAX = (190, 80)
 
@@ -319,7 +320,7 @@ def prepare_photo(path: Path, photo: dict):
         box = (0, 0, w, h)
     shape = photo.get("shape") or ("wide" if (box[2] - box[0]) / (box[3] - box[1]) >= 1.2 else "tall")
     if shape not in THUMB_SIZE:
-        fail(yml, None, f"{photo['image']} 의 shape 은 \"tall\"(세로형) 또는 \"wide\"(가로형) 입니다.")
+        fail(yml, None, f"{photo['image']} 의 shape 은 \"tall\"(세로형), \"wide\"(가로형), \"big\"(큰 사진) 중 하나입니다.")
     photo.update(w=w, h=h, shape=shape, box=box, thumb=Path(photo["image"]).stem + ".jpg")
 
 
@@ -395,7 +396,7 @@ def build(preview: bool = False) -> Path:
         "site": site,
         "preview": preview,
         "asset_version": digest.hexdigest()[:10],
-        "year": datetime.date.today().year,
+        "year": max(datetime.date.today().year, int(site.get("copyright_year") or 0)),
         "news": load_news(),
         "pubs": load_publications(),
         "courses": load_courses(),

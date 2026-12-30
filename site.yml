@@ -8,6 +8,9 @@ university: "Tech University of Korea"
 department: "Department of Mechatronics Engineering"
 description: "Muros Lab. (Multi-robot System Lab, 멀티로봇 시스템 연구실) at Tech University of Korea — multi-robot systems, SLAM, Gaussian Splatting and robot navigation."
 
+# 맨 아래 저작권 표시의 연도. 실제 연도가 이보다 커지면 자동으로 그 연도가 표시됩니다.
+copyright_year: 2027
+
 # 배포 주소 (검색엔진·공유 미리보기에 쓰입니다. 주소가 정해지면 바꿔 주세요. 비워 두어도 사이트는 동작합니다.)
 url: "https://muroslab.github.io"
 
