@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import hashlib
 import html
 import re
 import shutil
@@ -321,9 +322,14 @@ def build(preview: bool = False) -> Path:
             member.setdefault("name_ko", "")
             member.setdefault("photo", "")
             member.setdefault("interests", [])
+    # 디자인 파일이 바뀌면 주소 뒤의 ?v= 값이 바뀌어, 방문자 브라우저가 옛 파일과 새 파일을 섞어 쓰지 않습니다.
+    digest = hashlib.sha1()
+    for part in ("assets/css/style.css", "assets/js/site.js"):
+        digest.update((ROOT / part).read_bytes())
     ctx = {
         "site": site,
         "preview": preview,
+        "asset_version": digest.hexdigest()[:10],
         "year": datetime.date.today().year,
         "news": load_news(),
         "pubs": load_publications(),
