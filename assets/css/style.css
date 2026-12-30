@@ -323,8 +323,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .footer-grid { display: grid; grid-template-columns: 1.1fr 1.5fr 1fr; gap: 48px; padding-block: 48px 36px; }
 .site-footer h2 { font-family: var(--display); font-weight: 600; font-size: 18px; color: #fff; margin-bottom: 10px; }
 .site-footer p + p { margin-top: 8px; }
-.brand--footer { display: inline-flex; margin-bottom: 18px; padding: 10px 16px 10px 12px; background: #fff; border-radius: 10px; }
-.brand--footer .brand-logo { height: 48px; }
+.footer-name { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.2; margin-bottom: 10px; }
+.footer-name a { text-decoration: none; }
 .footer-dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
 .footer-dl dt { color: #fff; font-weight: 600; }
 .footer-links { display: flex; gap: 18px; margin-top: 16px; }
@@ -403,7 +403,7 @@ section[id], [id].member-group { scroll-margin-top: 130px; }
 .project-cards { display: grid; gap: 16px; }
 .project-card { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 28px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 10px; padding: 24px 28px; }
 .project-card h3 { font-size: 19.5px; font-weight: 700; line-height: 1.4; margin-bottom: 14px; }
-.project-logo img { max-height: 76px; width: auto; max-width: 100%; margin-inline: auto; }
+.project-logo img { width: var(--logo-w); max-width: 100%; height: auto; margin-inline: auto; }
 .table-scroll { overflow-x: auto; }
 .data-table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
 .data-table th { text-align: left; font-size: 13.5px; font-weight: 600; color: var(--muted); padding: 8px 14px 8px 0; border-bottom: 2px solid var(--ink); }
@@ -434,10 +434,15 @@ section[id], [id].member-group { scroll-margin-top: 130px; }
 /* gallery + lightbox */
 .gallery-year { padding-bottom: 44px; }
 /* 사진을 자르지 않고 원래 비율대로, 한 줄의 높이를 맞춰 배치합니다. (--ar = 가로/세로 비율, --row = 줄 높이 기준) */
-.gallery-grid { --row: 300px; display: flex; flex-wrap: wrap; gap: 30px 20px; }
-.gallery-grid::after { content: ""; flex: 1000 1 0; }
-.photo { flex: var(--ar) 1 calc(var(--ar) * var(--row)); min-width: 0; max-width: calc(var(--ar) * var(--row) * 1.5); }
-.photo a { display: block; aspect-ratio: var(--ar); border-radius: 12px; overflow: hidden; background: #e4e9ee; }
+/* 네 칸짜리 격자: 세로형은 한 칸, 가로형은 두 칸. 모든 사진의 높이가 같습니다. */
+.gallery-grid { --cols: 4; --gap: 20px; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 30px var(--gap); grid-auto-flow: row dense; container-type: inline-size; }
+.photo { min-width: 0; }
+.photo--wide { grid-column: span 2; }
+.photo a { display: block; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: #e4e9ee; }
+.photo--wide a { aspect-ratio: 39 / 25; }
+@supports (height: 1cqw) {
+  .photo a, .photo--wide a { aspect-ratio: auto; height: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols) * 4 / 3); }
+}
 .photo img { width: 100%; height: 100%; object-fit: cover; transition: opacity .15s ease; }
 .photo a:hover img { opacity: .88; }
 .photo figcaption { margin-top: 8px; font-weight: 600; font-size: 15px; line-height: 1.4; word-break: keep-all; text-align: center; }
@@ -465,7 +470,9 @@ section[id], [id].member-group { scroll-margin-top: 130px; }
 .recruit-block:last-child { border-bottom: 1px solid var(--line); }
 .recruit-block h3 { font-size: 17.5px; font-weight: 700; line-height: 1.45; }
 .recruit-block > :not(h3) { grid-column: 2; }
-.note { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+.notes { margin-top: 8px; }
+.note { color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.note + .note { margin-top: 2px; }
 
 /* contact */
 .contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 48px; align-items: start; }
@@ -495,11 +502,11 @@ section[id], [id].member-group { scroll-margin-top: 130px; }
   .bilingual, .term-grid, .contact-layout, .professor-cols { grid-template-columns: 1fr; }
   .professor-grid { grid-template-columns: 1fr; gap: 24px; }
   .professor-photo { max-width: 220px; }
-  .gallery-grid { --row: 240px; gap: 26px 16px; }
+  .gallery-grid { --gap: 16px; row-gap: 26px; }
   .recruit-block { grid-template-columns: 1fr; }
   .recruit-block > :not(h3) { grid-column: 1; }
   .project-card { grid-template-columns: 1fr; }
-  .project-logo img { margin-inline: 0; max-height: 56px; }
+  .project-logo img { margin-inline: 0; width: calc(var(--logo-w) * .8); }
   .news-item { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
@@ -516,7 +523,7 @@ section[id], [id].member-group { scroll-margin-top: 130px; }
   .card-track { grid-auto-columns: 78%; }
   .media-grid { grid-template-columns: 1fr; }
   .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
-  .gallery-grid { --row: 190px; gap: 22px 12px; }
+  .gallery-grid { --cols: 2; --gap: 12px; row-gap: 22px; }
   .photo figcaption { font-size: 14px; }
   .area h2 { font-size: 32px; }
   .lightbox[open] { grid-template-columns: 8px minmax(0, 1fr) 8px; }

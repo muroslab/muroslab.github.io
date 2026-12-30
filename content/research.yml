@@ -3,6 +3,8 @@
 # - text_en / text_ko 의 각 항목이 한 문단입니다. **굵게** 는 별표 두 개로 감쌉니다.
 # - media 종류: youtube(영상 ID), drive(구글 드라이브 파일 ID), image(assets/img/research/ 안의 파일 이름)
 #   youtube 의 thumb 은 assets/img/videos/ 안의 미리보기 그림 파일 이름입니다.
+# - highlight_label (선택): 첫 화면 Research Highlights 카드에서 제목 위에 보이는 분류 이름.
+#   적지 않으면 연구 분야 이름(title)이 쓰입니다.
 
 areas:
   - id: "multi-robot-system"
@@ -81,6 +83,7 @@ areas:
 
   - id: "gaussian-splatting"
     title: "Gaussian Splatting"
+    highlight_label: "Spatial AI"
     text_en:
       - >-
         **Gaussian Splatting** is a technology that reconstructs and represents 3D environments using
@@ -111,6 +114,29 @@ areas:
 
   - id: "robot-navigation"
     title: "Robot Navigation"
+    text_en:
+      - >-
+        **Robot navigation** is a technology that enables a robot to move safely and efficiently on
+        its own from its current position to a desired destination.
+      - >-
+        To do this, a robot must be able to answer three questions: "Where am I?", "Where should I go?",
+        and "How should I move?". These correspond to **SLAM and localization**, which build a map of the
+        surroundings and estimate the robot's position on it; **path planning**, which finds a
+        collision-free path to the destination and replans it around obstacles found on the way; and
+        **control**, which generates velocity commands so that the robot follows the planned path
+        accurately and smoothly.
+      - >-
+        These technologies are used in many robots around us, such as airport guide robots and robotic
+        vacuum cleaners. In our lab, we study navigation technologies that integrate SLAM, path
+        planning, and control so that robots can move reliably even in complex environments shared with
+        people and other robots.
+    text_ko:
+      - >-
+        **로봇 내비게이션(Robot Navigation)**은 로봇이 현재 위치에서 원하는 목적지까지 스스로 안전하고 효율적으로 이동하도록 하는 기술입니다.
+      - >-
+        이를 위해 로봇은 '나는 어디에 있는가', '어디로 가야 하는가', '어떻게 움직여야 하는가'라는 세 가지 질문에 답할 수 있어야 합니다. 이는 각각 주변 환경의 지도를 만들고 그 안에서 자신의 위치를 추정하는 **SLAM 및 위치 추정**, 목적지까지 충돌 없는 경로를 찾고 이동 중에 발견한 장애물을 피해 경로를 다시 계획하는 **경로 계획(path planning)**, 계획된 경로를 정확하고 부드럽게 따라가도록 속도 명령을 만들어 내는 **제어(control)** 기술에 해당합니다.
+      - >-
+        이러한 기술은 공항 안내 로봇이나 로봇 청소기처럼 우리 주변의 다양한 로봇에 활용되고 있습니다. 우리 연구실에서는 사람과 여러 로봇이 함께 움직이는 복잡한 환경에서도 로봇이 안정적으로 주행할 수 있도록 SLAM, 경로 계획, 제어를 통합한 내비게이션 기술을 연구하고 있습니다.
     media:
       - type: youtube
         id: "ROextpoYzS4"

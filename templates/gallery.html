@@ -19,9 +19,9 @@
     <h2 id="y{{ y.year }}-title">{{ y.year }}</h2>
     <div class="gallery-grid">
       {% for p in y.photos %}
-      <figure class="photo" style="--ar: {{ p.ar }}">
+      <figure class="photo photo--{{ p.shape }}">
         <a href="assets/img/gallery/{{ p.image }}" data-lightbox data-caption="{{ p.caption }}">
-          <img src="assets/img/gallery/{{ p.image }}" alt="{{ p.caption }}" width="{{ p.w }}" height="{{ p.h }}" loading="lazy">
+          <img src="assets/img/gallery/thumb/{{ p.thumb }}" alt="{{ p.caption }}" width="{{ p.tw }}" height="{{ p.th }}" loading="lazy">
         </a>
         <figcaption>{{ p.caption }}</figcaption>
       </figure>

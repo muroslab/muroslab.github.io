@@ -25,9 +25,13 @@
           {% endfor %}
         </ul>
         {% endif %}
-        {% for n in b.notes %}
-        <p class="note">{{ n }}</p>
-        {% endfor %}
+        {% if b.notes %}
+        <div class="notes">
+          {% for n in b.notes %}
+          <p class="note">{{ n }}</p>
+          {% endfor %}
+        </div>
+        {% endif %}
       </div>
       {% endfor %}
     </div>

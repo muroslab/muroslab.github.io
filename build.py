@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 import yaml
-from PIL import Image
+from PIL import Image, ImageChops, ImageOps
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markupsafe import Markup
 
@@ -251,9 +251,10 @@ def load_research(site: dict) -> dict:
                 thumb = "assets/img/research/" + m["src"]
             if not thumb:
                 continue
+            label = area.get("highlight_label") or area["title"]
             card = {
                 "title": title,
-                "area": area["title"] if title != area["title"] else "",
+                "area": label if title != label else "",
                 "thumb": thumb,
                 "video": m["type"] == "youtube",
                 "link": f"research.html#{area['id']}",
@@ -296,6 +297,58 @@ def photo_size(path: Path) -> tuple[int, int]:
         if im.getexif().get(0x0112) in (5, 6, 7, 8):
             w, h = h, w
     return w, h
+
+
+# 갤러리 목록용 사진 크기(가로, 세로). 세로형은 3:4, 가로형은 두 칸을 차지하므로 약 3:2 입니다.
+THUMB_SIZE = {"tall": (540, 720), "wide": (1123, 720)}
+LOGO_AREA = 11000   # 지원 기관 로고가 화면에서 차지하는 넓이(px²). 로고 모양이 달라도 비슷한 크기로 보입니다.
+LOGO_MAX = (190, 80)
+
+
+def prepare_photo(path: Path, photo: dict):
+    """갤러리 사진 한 장의 칸 모양(shape)과 잘라 낼 부분(crop)을 확인합니다."""
+    yml = CONTENT / "gallery.yml"
+    w, h = photo_size(path)
+    crop = photo.get("crop")
+    if crop is not None:
+        ok = isinstance(crop, list) and len(crop) == 4 and all(isinstance(v, (int, float)) for v in crop)
+        if not ok or not (0 <= crop[0] < crop[2] <= 100 and 0 <= crop[1] < crop[3] <= 100):
+            fail(yml, None, f"{photo['image']} 의 crop 은 [왼쪽, 위, 오른쪽, 아래] 를 0~100 사이 숫자로 적습니다. 예) [10, 20, 90, 100]")
+        box = (round(w * crop[0] / 100), round(h * crop[1] / 100), round(w * crop[2] / 100), round(h * crop[3] / 100))
+    else:
+        box = (0, 0, w, h)
+    shape = photo.get("shape") or ("wide" if (box[2] - box[0]) / (box[3] - box[1]) >= 1.2 else "tall")
+    if shape not in THUMB_SIZE:
+        fail(yml, None, f"{photo['image']} 의 shape 은 \"tall\"(세로형) 또는 \"wide\"(가로형) 입니다.")
+    photo.update(w=w, h=h, shape=shape, box=box, thumb=Path(photo["image"]).stem + ".jpg")
+
+
+def write_thumb(src: Path, dest: Path, photo: dict):
+    """목록에 보일 사진을 만듭니다: 정해 둔 부분을 잘라 칸 모양에 맞추고, 필요한 만큼만 줄입니다."""
+    tw, th = THUMB_SIZE[photo["shape"]]
+    with Image.open(src) as im:
+        im = ImageOps.exif_transpose(im).convert("RGB").crop(photo["box"])
+        scale = min(1.0, im.width / tw, im.height / th)      # 원본보다 크게 늘리지는 않습니다.
+        im = ImageOps.fit(im, (max(1, round(tw * scale)), max(1, round(th * scale))), Image.LANCZOS)
+        photo["tw"], photo["th"] = im.size
+        im.save(dest, "JPEG", quality=80, optimize=True, progressive=True)
+
+
+def trimmed_logo(path: Path) -> Image.Image:
+    """로고 둘레의 빈 여백을 잘라 냅니다."""
+    im = Image.open(path).convert("RGBA")
+    flat = Image.new("RGB", im.size, (255, 255, 255))
+    flat.paste(im, mask=im.getchannel("A"))
+    edge = Image.new("RGB", flat.size, flat.getpixel((0, 0)))
+    box = ImageChops.difference(flat, edge).convert("L").point(lambda v: 255 if v > 18 else 0).getbbox()
+    return im.crop(box) if box else im
+
+
+def logo_display_size(w: int, h: int) -> tuple[int, int]:
+    """가로세로 비율이 달라도 넓이가 비슷하도록 화면에 보일 크기를 정합니다."""
+    ratio = w / h
+    width = min((LOGO_AREA * ratio) ** 0.5, LOGO_MAX[0], LOGO_MAX[1] * ratio)
+    return round(width), round(width / ratio)
 
 
 def check_images(ctx: dict):
@@ -355,9 +408,14 @@ def build(preview: bool = False) -> Path:
     check_images(ctx)
     for year in ctx["gallery"]:
         for photo in year["photos"]:
-            w, h = photo_size(ROOT / "assets" / "img" / "gallery" / photo["image"])
-            photo["w"], photo["h"] = w, h
-            photo["ar"] = round(min(max(w / h, 0.56), 2.0), 3)   # 줄 맞춤에 쓰는 가로세로 비율
+            prepare_photo(ROOT / "assets" / "img" / "gallery" / photo["image"], photo)
+    logos: dict[str, Image.Image] = {}
+    for sec in ctx["projects"]["sections"]:
+        for card in sec["cards"]:
+            if card["logo"]:
+                if card["logo"] not in logos:
+                    logos[card["logo"]] = trimmed_logo(ROOT / "assets" / "img" / "funding" / card["logo"])
+                card["logo_w"], card["logo_h"] = logo_display_size(*logos[card["logo"]].size)
 
     env = Environment(
         loader=FileSystemLoader(ROOT / "templates"),
@@ -374,6 +432,14 @@ def build(preview: bool = False) -> Path:
     OUT.mkdir()
     shutil.copytree(ROOT / "assets", OUT / "assets")
     (OUT / ".nojekyll").write_text("")
+    thumbs = OUT / "assets" / "img" / "gallery" / "thumb"
+    thumbs.mkdir()
+    for year in ctx["gallery"]:
+        for photo in year["photos"]:
+            write_thumb(ROOT / "assets" / "img" / "gallery" / photo["image"], thumbs / photo["thumb"], photo)
+    for name, logo in logos.items():                       # 여백을 잘라 낸 로고로 바꿔 둡니다.
+        dest = OUT / "assets" / "img" / "funding" / name
+        (logo if dest.suffix.lower() == ".png" else logo.convert("RGB")).save(dest)
     for page, title in PAGES.items():
         out = env.get_template(f"{page}.html").render(page=page, page_title=title, **ctx)
         (OUT / f"{page}.html").write_text(out, encoding="utf-8")

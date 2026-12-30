@@ -21,7 +21,7 @@
           </dl>
         </div>
         {% if c.logo %}
-        <div class="project-logo"><img src="assets/img/funding/{{ c.logo }}" alt="" loading="lazy"></div>
+        <div class="project-logo"><img src="assets/img/funding/{{ c.logo }}" alt="" width="{{ c.logo_w }}" height="{{ c.logo_h }}" style="--logo-w: {{ c.logo_w }}px" loading="lazy"></div>
         {% endif %}
       </li>
       {% endfor %}
