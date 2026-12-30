@@ -30,13 +30,9 @@
 
 <header class="site-header" id="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html" aria-label="{{ site.name }} home">
-      <img class="brand-icon brand-icon--color" src="assets/img/logo/icon.svg" alt="" width="40" height="40">
-      <img class="brand-icon brand-icon--white" src="assets/img/logo/icon-white.svg" alt="" width="40" height="40">
-      <span class="brand-text">
-        <span class="brand-name">{{ site.name }}</span>
-        <span class="brand-sub">{{ site.full_name }}</span>
-      </span>
+    <a class="brand" href="index.html" aria-label="{{ site.full_name }} {{ site.name_ko }} home">
+      <img class="brand-logo brand-logo--color" src="assets/img/logo/muros-lab-logo.svg" alt="" width="212" height="50">
+      <img class="brand-logo brand-logo--white" src="assets/img/logo/muros-lab-logo-white.svg" alt="" width="212" height="50">
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
       <span></span><span></span><span></span>
@@ -59,13 +55,8 @@
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand brand--footer" href="index.html">
-        <img class="brand-icon" src="assets/img/logo/icon-white.svg" alt="" width="44" height="44">
-        <span class="brand-text">
-          <span class="brand-name">{{ site.name }}</span>
-          <span class="brand-sub">{{ site.full_name }}</span>
-        </span>
+        <img class="brand-logo" src="assets/img/logo/muros-lab-logo-white.svg" alt="{{ site.full_name }} {{ site.name_ko }}" width="220" height="52">
       </a>
-      <p lang="ko">{{ site.name_ko }}</p>
       <p>{{ site.university }}<br>{{ site.department }}</p>
     </div>
     <div>

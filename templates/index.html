@@ -8,12 +8,7 @@
 </div>
 {% endif %}
 
-<section class="intro">
-  <div class="wrap intro-inner">
-    <h1><img src="assets/img/logo/muros-lab-logo.svg" alt="{{ site.full_name }} {{ site.name_ko }}" width="279" height="66"></h1>
-    <p class="intro-affil">{{ site.university }}<br>{{ site.department }}</p>
-  </div>
-</section>
+<h1 class="sr-only">{{ site.full_name }} ({{ site.name }}), {{ site.university }}</h1>
 
 {% if site.home.slides %}
 <section class="hero" aria-roledescription="carousel" aria-label="Featured research videos" data-carousel>
