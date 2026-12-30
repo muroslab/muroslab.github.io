@@ -17,23 +17,51 @@
   }
 
   /* ----- 맨 위로 -----
-     애니메이션 없이 곧바로 맨 위로 올라갑니다 (브라우저의 부드러운 스크롤에 기대지 않습니다). */
-  var jumpToTop = function () {
+     부드럽게 올라갑니다. 브라우저의 자체 부드러운 스크롤은 환경에 따라 시작되지 않는 경우가 있어서,
+     위치를 직접 조금씩 옮기고, 정해진 시간이 지나면 반드시 맨 위에 있도록 마무리합니다. */
+  var setScroll = function (y) {
+    try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
+    catch (err) { window.scrollTo(0, y); }
+  };
+  var scrollToTop = function () {
     var root = doc.documentElement;
-    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (err) { /* 옛 브라우저는 아래 방법으로 */ }
-    if (window.scrollY > 0) {
-      root.style.scrollBehavior = 'auto';
-      void root.offsetHeight;                 // 바뀐 설정을 바로 적용
-      window.scrollTo(0, 0);
-      root.scrollTop = 0;
-      doc.body.scrollTop = 0;
+    var from = window.scrollY;
+    if (from <= 0) { return; }
+    if (reduceMotion) { setScroll(0); return; }
+    var duration = Math.min(700, Math.max(350, from * 0.35));   // 거리에 따라 0.35~0.7초
+    var startTime = null;
+    var stopped = false;
+    var finished = false;
+    var stop = function () { stopped = true; };                  // 도중에 직접 스크롤하면 멈춥니다.
+    var finish = function (toTop) {
+      if (finished) { return; }
+      finished = true;
+      if (toTop) { setScroll(0); }
       root.style.scrollBehavior = '';
-    }
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchstart', stop);
+      window.removeEventListener('keydown', stop);
+    };
+    var step = function (now) {
+      if (finished) { return; }
+      if (stopped) { finish(false); return; }
+      if (startTime === null) { startTime = now; }
+      var t = Math.min(1, (now - startTime) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);                        // 처음엔 빠르게, 끝에서 천천히
+      setScroll(Math.round(from * (1 - eased)));
+      if (t < 1) { window.requestAnimationFrame(step); } else { finish(true); }
+    };
+    root.style.scrollBehavior = 'auto';                          // 한 걸음씩 옮기는 동안 브라우저 효과가 겹치지 않게
+    window.addEventListener('wheel', stop, { passive: true });
+    window.addEventListener('touchstart', stop, { passive: true });
+    window.addEventListener('keydown', stop);
+    window.requestAnimationFrame(step);
+    window.setTimeout(function () { finish(!stopped); }, duration + 250);   // 화면 갱신이 느려도 반드시 마무리
   };
   $$('[data-to-top]').forEach(function (link) {
     link.addEventListener('click', function (e) {
       e.preventDefault();
-      jumpToTop();
+      scrollToTop();
     });
   });
 
