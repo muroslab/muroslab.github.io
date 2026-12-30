@@ -169,6 +169,8 @@ def load_courses() -> list[dict]:
             parts = [p.strip() for p in re.split(r"\s+/\s+", b["text"])]
             parts += [""] * (3 - len(parts))
             sections[-1]["terms"][-1]["rows"].append({"name": inline(parts[0]), "time": parts[1], "room": parts[2]})
+    for index, sec in enumerate(sections):
+        sec["collapsed"] = index > 0      # 첫 구역만 펼치고, 나머지(지난 학기)는 접어서 보여 줍니다.
     return sections
 
 
