@@ -17,23 +17,23 @@
   }
 
   /* ----- 맨 위로 -----
-     가까우면 부드럽게, 멀면(긴 페이지) 바로 올라갑니다. 부드러운 이동이 중간에 멈추면 바로 올려 줍니다. */
+     애니메이션 없이 곧바로 맨 위로 올라갑니다 (브라우저의 부드러운 스크롤에 기대지 않습니다). */
   var jumpToTop = function () {
     var root = doc.documentElement;
-    var before = root.style.scrollBehavior;
-    root.style.scrollBehavior = 'auto';
-    window.scrollTo(0, 0);
-    root.style.scrollBehavior = before;
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (err) { /* 옛 브라우저는 아래 방법으로 */ }
+    if (window.scrollY > 0) {
+      root.style.scrollBehavior = 'auto';
+      void root.offsetHeight;                 // 바뀐 설정을 바로 적용
+      window.scrollTo(0, 0);
+      root.scrollTop = 0;
+      doc.body.scrollTop = 0;
+      root.style.scrollBehavior = '';
+    }
   };
   $$('[data-to-top]').forEach(function (link) {
     link.addEventListener('click', function (e) {
       e.preventDefault();
-      if (reduceMotion || window.scrollY > 2400) { jumpToTop(); return; }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      var timer = setTimeout(function () { if (window.scrollY > 2) { jumpToTop(); } }, 900);
-      var cancel = function () { clearTimeout(timer); };          // 그 사이 직접 스크롤하면 건드리지 않습니다.
-      window.addEventListener('wheel', cancel, { once: true, passive: true });
-      window.addEventListener('touchstart', cancel, { once: true, passive: true });
+      jumpToTop();
     });
   });
 
