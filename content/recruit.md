@@ -21,7 +21,7 @@
 - \<학사과정(학부생 연구원)\>: 4학기 이상 등록자 - 군필/면제자
 
 ※ 석박사 과정은 전일제(full-time) 학생을 우선적으로 선발함
-※ 학부생 연구원은 석사과정 지원을 희망하는 학생을 우선적으로 선발함
+※ 학부생 연구원은 자대 석사과정 지원을 희망하는 학생을 우선적으로 선발함
 
 ### 지원 방법
 
@@ -54,7 +54,7 @@
 - **Undergraduate Researchers:** Students who have completed at least four semesters and have fulfilled or are exempt from military service requirements
 
 ※ Priority will be given to full-time applicants for the master's and Ph.D. programs.
-※ Priority will be given to undergraduate researchers who intend to pursue a master's degree in our laboratory.
+※ Priority will be given to undergraduate researchers who intend to pursue a master's degree at Tech University of Korea.
 
 ### How to Apply
 
