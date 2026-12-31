@@ -31,6 +31,10 @@ areas:
         특히, 우리 연구실에서는 멀티 로봇 시스템이 본격적으로 도입될 것으로 예상되는 다중 물류 로봇 시스템에 대해 주로 연구를 진행하고 있습니다. 이에 우리 연구실은 다중경로탐색 (Multi-agent Path Finding), 충돌회피, 작업 할당, FMS(fleet management), 협업 SLAM 등 멀티 로봇을 운용할 때 필요한 주요 기술을 연구/개발 중에 있습니다.
     media:
       - type: youtube
+        id: "7xltY1rAdgM"
+        thumb: "7xltY1rAdgM.jpg"
+        caption: "3D Multi-Agent Path Finding"
+      - type: youtube
         id: "fvAhABALf1E"
         thumb: "fvAhABALf1E.jpg"
         caption: "Multi-robot Traffic Control"
