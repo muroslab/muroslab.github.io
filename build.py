@@ -125,6 +125,8 @@ def load_news() -> dict:
                 "html": inline(m["text"]),
                 "details": [inline(x) for x in b["more"]],
             })
+    for index, sec in enumerate(sections):
+        sec["collapsed"] = index > 0      # 첫 구역만 펼치고, 나머지(지난 소식)는 접어서 보여 줍니다.
     items = [i for s in sections for i in s["entries"]]
     used = [c for c in NEWS_CATEGORIES if any(i["category"] == c for i in items)]
     return {"sections": sections, "all": items, "categories": used}

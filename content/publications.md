@@ -110,9 +110,7 @@
 - (2) 최정식, **어규호**, 윤영환, 박중희, 이범희, "호송-주시 로봇 팀을 이용한 협동 구출", 한국지능로봇 학술대회, pp.404-405, 2010년 7월
 - (1) 이태석, 문준석, **어규호**, 이정희, 이범희, “다개체 로봇의 위치 추적을 위한 다중 영상 시스템”, 한국지능로봇 학술대회, pp.392-393, 2009년 7월.
 
-## Patent
-
-### International Patent (registered)
+## International Patent
 
 - (24) NOH, dongki, LEE Jaekwang, LIM, Seungwook, CHOI Kahyung, **EOH, Gyuho**, "MOBILE ROBOT AND METHOD OF CONTROLLING THE SAME," EUROPEAN PATENT, Date of Patent Dec 31, 2025, Patent No. EP 3946841B1 **(Triadic Patent Family)**.
 - (23) NOH, dongki, LEE Jaekwang, LIM, Seungwook, **EOH, Gyuho**, "MOBILE ROBOT CONTROL METHOD," EUROPEAN PATENT, Date of Patent July 02, 2025, Patent No. EP 3946839B1 **(Triadic Patent Family)**.
@@ -139,7 +137,7 @@
 - (2) ノ トンキ(노동기), イ チェクワン(이재광), イム ソンウク(임승욱), チェ カヒョン(최가형), **オ キュホ(어규호)**, "MOBILE ROBOT AND METHOD OF CONTROLLING THE SAME," Japan Patent, Date of publication 2022.09.30, Patent No. 07150773 **(Triadic Patent Family)**.
 - (1) ノトンキ(노동기), イチェクワン(이재광), イム ソンウク(임승욱), **オキュホ(어규호)**, "MOBILE ROBOT CONTROL METHOD," Japan Patent, Date of publication 2021.11.12, Patent No. 06977093 **(Triadic Patent Family)**.
 
-### Domestic Patent (registered)
+## Domestic Patent
 
 - (24) **어규호**, 허성우, "3차원 라이다 데이터 기반 2차원 라이다 모듈의 맵핑을 수행하는 복수의 로봇의 슬라이싱을 수행하기 위한 전자 장치 및 그 구동 방법," 대한민국, 등록번호 10-3055302, 등록일 2026년11월24일
 - (23) **어규호**, 박승현, "타겟의 이동 경로를 추종하는 이동 로봇을 제어하는 방법 및 장치," 대한민국, 등록번호 10-3036386, 등록일 2026년10월16일

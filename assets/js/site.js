@@ -151,6 +151,14 @@
         shownTotal += shown;
         var sec = list.closest('[data-filter-section]');
         if (sec) sec.hidden = shown === 0;
+        /* 접어 둔 구역: 개수를 고쳐 적고, 분류를 고르면 해당 소식이 보이도록 펼칩니다. '전체'로 돌아오면 다시 접습니다. */
+        var fold = list.closest('[data-filter-fold]');
+        if (fold) {
+          var count = $('[data-fold-count]', fold);
+          if (count) count.textContent = shown + (shown === 1 ? ' item' : ' items');
+          if (value && shown > 0 && !fold.open) { fold.open = true; fold.dataset.autoOpened = '1'; }
+          else if (!value && fold.dataset.autoOpened) { fold.open = false; delete fold.dataset.autoOpened; }
+        }
       });
       if (empty) empty.hidden = shownTotal > 0;
       buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.value === value)); });

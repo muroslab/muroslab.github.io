@@ -10,6 +10,8 @@
 "## " 로 시작하는 줄은 구역 제목입니다.
 -->
 
+<!-- 첫 번째 "## " 구역만 펼쳐서 보여 주고, 그 아래 구역(Past News)은 접어 둡니다. 누르면 펼쳐집니다. -->
+
 ## News (2025 ~ current)
 
 - [2026.12.30] (People) New members joined our lab. Welcome, SeongHan Ryu and Jiwon Han! [Members](people.html#members)
@@ -47,7 +49,7 @@
   (Title: Trajectory-based Target-Pursuit under Limited FOV in Mobile Robot)
 - [2025.04.16] (Publication) Our paper was accepted to IJMERR. [Publications](publications.html)
   (Title: Safe Reinforcement Learning using Sequential Constraints for Collision Avoidance)
-- [2025.04.16] (Patent) A patent has been filed (Title: 텍스트 정보를 활용한 장소 인식 방법 및 장치) [Publications](publications.html#patent)
+- [2025.04.16] (Patent) A patent has been filed (Title: 텍스트 정보를 활용한 장소 인식 방법 및 장치) [Publications](publications.html#domestic-patent)
 - [2025.03.08] (Publication) Our paper was accepted to the Journal of Institute of Control, Robotics and Systems. [Publications](publications.html)
   (Title: Visual Place Recognition by Integrating Textual Information to Overcome Repetitive Patterns in Indoor Environments)
 - [2025.01.01] (People) A new member joined our lab. Welcome, Jinho Choi!
@@ -56,7 +58,7 @@
 
 - [2024.11.01] (People) A new member joined our lab. Welcome, Seungmin Shin!
 - [2024.10.30] (Publication) Our paper was accepted to the Journal of Korea Robotics Society (Title: Topological Map Building based on Multi-modal LLM) [Publications](publications.html)
-- [2024.10.15] (Patent) Two patents have been filed [Publications](publications.html#patent)
+- [2024.10.15] (Patent) Two patents have been filed [Publications](publications.html#international-patent)
   (Title 1: 3차원 라이다 데이터 기반 2차원 라이다 모듈의 맵핑을 수행하는 복수의 로봇의 슬라이싱을 수행하기 위한 전자 장치 및 그 구동 방법)
   (Title 2: 3차원 라이다 모듈이 부착된 로봇의 슬라이싱을 수행하기 위한 전자 장치 및 그 구동 방법)
 - [2024.08.01] (Project) A new project supported by Gyeonggido Business & Science Accelerator started. [Projects](projects.html)

@@ -10,12 +10,26 @@
 
   {% for s in news.sections %}
   <section class="news-section" data-filter-section="news">
+    {% if s.collapsed %}
+    <details class="fold" data-filter-fold>
+      <summary>
+        <h2>{{ s.title }}</h2>
+        <span class="fold-count" data-fold-count>{{ s.entries|length }} items</span>
+      </summary>
+      <ul class="news-list" data-filter-list="news">
+        {% for i in s.entries %}
+        {{ ui.news_item(i) }}
+        {% endfor %}
+      </ul>
+    </details>
+    {% else %}
     <h2>{{ s.title }}</h2>
     <ul class="news-list" data-filter-list="news">
       {% for i in s.entries %}
       {{ ui.news_item(i) }}
       {% endfor %}
     </ul>
+    {% endif %}
   </section>
   {% endfor %}
   <p class="empty" data-filter-empty="news" hidden>No news in this category yet.</p>
