@@ -21,13 +21,13 @@
   (Title: Degeneracy Analysis of FAST-LIO2 for Mobile Robots with Low-Mounted 3D LiDAR)
 - [2026.07.01] (Project) A new project supported by KEIT started [Projects](projects.html)
   (Title: Development of AI and Robotics-Based All-in-One Intelligent Core Manufacturing Technology for Strengthening the Automotive Supply Chain)
-- [2026.07.01] (People) A new member joined our lab. Welcome, Chanheum Yeon!
+- [2026.07.01] (People) A new member joined our lab. Welcome, Chanheum Yeon! [Members](people.html#members)
 - [2026.06.04] (Publication) Our paper was accepted to CVPR 2026 workshop (2nd workshop on Human-Interactive Generation and Editing). [Publications](publications.html)
   (Title: Object Complexity-Driven Active Reconstruction Using Gaussian Splatting)
 - [2026.06.01] (Publication) Our paper was accepted to ICRA 2026 (late breaking poster). [Publications](publications.html)
   (Title: Cascading Velocity Modulation for Multi-Agent Path Finding Execution)
-- [2026.04.01] (People) A new member joined our lab. Welcome, Muhammad Sami!
-- [2026.01.05] (People) A new member joined our lab. Welcome, Soomin Lee!
+- [2026.04.01] (People) A new member joined our lab. Welcome, Muhammad Sami! [Members](people.html#members)
+- [2026.01.05] (People) A new member joined our lab. Welcome, Soomin Lee! [Members](people.html#members)
 - [2025.12.16] (Project) A new project supported by LG Electronics started [Projects](projects.html)
   (Title: Selection and Analysis of Optimal SLAM Algorithms Based on Low-Cost 3D-LiDAR Degradation Models)
 - [2025.12.15] (Publication) Our paper was accepted to the Journal of Institute of Control, Robotics and Systems. [Publications](publications.html)
@@ -37,12 +37,12 @@
 - [2025.09.15] (People) New members joined our lab. Welcome, Jinsol Choi and Taewoo Park! [Members](people.html#members)
 - [2025.09.01] (Project) A new project supported by KEIT started [Projects](projects.html)
   (Title: Development of Collaborative Technology between Car Manufacturer and Suppliers for Autonomously Managing Parts in the Body Assembly Supply Chain)
-- [2025.08.28] (Award) Congratulations! Changjo Choi has been selected for the Master's Degree Student Research Incentive Program.
+- [2025.08.28] (Award) Congratulations! Changjo Choi has been selected for the Master's Degree Student Research Incentive Program. [Members](people.html#members)
 - [2025.08.27] (Project) Congratulations! A new project supported by NRF started [Projects](projects.html)
   (Title: Cooperative Active SLAM for Forest Exploration)
 - [2025.06.27] (Award) Congratulations! Our paper was selected for the Excellent Paper Award at the ICROS 2025. [Publications](publications.html#award)
   (Title: Multi-agent Path Finding with Velocity Profile)
-- [2025.06.01] (People) A new member joined our lab. Welcome, Donggyun Kim!
+- [2025.06.01] (People) A new member joined our lab. Welcome, Donggyun Kim! [Members](people.html#members)
 - [2025.06.01] (Project) A new project supported by LG Electronics started [Projects](projects.html)
   (Title: A study on the performance analysis and environments specific optimization strategies of 3D-LiDAR SLAM for cleaning robot)
 - [2025.04.26] (Award) Congratulations! Our paper was selected for the Excellent Paper Award at the 2025 Korea Institute of Intelligent Systems Conference. [Publications](publications.html#award)
@@ -73,7 +73,7 @@
   (Title: Adaptive curriculum learning design using feedback for collision avoidance)
 - [2024.02.21~23] (Event) Every member of our lab took part in KROC 2024. [Gallery](gallery.html)
 - [2024.02.19] (People) New members joined our lab. Welcome, Seunghyun Park and Seongwoo Heo! [Members](people.html#members)
-- [2024.01.02] (People) New members joined our lab. Welcome, Taeho Kang and Changjo Choi!
+- [2024.01.02] (People) New members joined our lab. Welcome, Taeho Kang and Changjo Choi! [Members](people.html#members)
 - [2023.09.20] (Award) Undergraduate students received the Minister of Trade, Industry and Energy award (산업통상자원부 장관상) (Advisor: Prof. Gyuho Eoh) [Gallery](gallery.html)
 - [2023.08.08] (Award) Undergraduate students win Gold Prize in 8/8 Share Challenge (Advisor: Prof. Gyuho Eoh) [Gallery](gallery.html)
 - [2023.07.10~13] (Event) Our lab took part in RSS 2023. [Gallery](gallery.html)
@@ -95,4 +95,4 @@
   (Title: Development of Sensor Fusion SLAM using Front-view Camera and 3D-depth Sensor)
 - [2022.03.14] (Project) A new project supported by Tech University of Korea started [Projects](projects.html)
   (Title: AI-based logistics robot system applicable to various environments)
-- [2022.03.01] (People) Gyuho Eoh has joined Tech University of Korea as an Assistant Professor
+- [2022.03.01] (People) Gyuho Eoh has joined Tech University of Korea as an Assistant Professor [Professor](people.html#professor)
